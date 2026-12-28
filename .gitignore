@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.svelte-kit/
+ui/build/
+ui/.svelte-kit/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+.agenticff/
+tmp/
+*.tsbuildinfo

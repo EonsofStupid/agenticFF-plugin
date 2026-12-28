@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "agenticff": {
+      "url": "${AGENTICFF_MCP_URL}"
+    }
+  }
+}

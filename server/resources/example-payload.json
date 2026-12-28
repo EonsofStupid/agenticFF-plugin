@@ -1,0 +1,78 @@
+{
+  "schema_version": "clyffy.interceptor.a2ui.v1",
+  "surface": "intercept",
+  "trace_id": "tr_pilot_brand_001",
+  "intercept_state": {
+    "loading_sequence": [
+      "Processing...",
+      "Canoodling...",
+      "Pondering...",
+      "Dividing by zero...",
+      "Folding..."
+    ],
+    "transition_message": "Let's get this enhanced so we maximize your time and ROTI."
+  },
+  "costar_hydration": {
+    "inferred_context": "Raw ask is 'make the branding nicer' \u2014 brand family and deliverable shape are unknown.",
+    "inferred": {
+      "objective": "Improve branding",
+      "tone": "unspecified"
+    },
+    "missing_fields": [
+      {
+        "field": "Context",
+        "ui_prompt": "Which brand layer are we touching?",
+        "suggested_options": [
+          "WardenClyffe shell",
+          "DevSpace sub-brand",
+          "Both (two-layer system)",
+          "Something else"
+        ]
+      },
+      {
+        "field": "Objective",
+        "ui_prompt": "Exact outcome?",
+        "suggested_options": [
+          "3 competing mark systems",
+          "Tighten existing marks",
+          "Tokens only",
+          "Full brand board"
+        ]
+      },
+      {
+        "field": "Style",
+        "ui_prompt": "Visual language?",
+        "suggested_options": [
+          "Tesla EM / coil",
+          "Glass HUD",
+          "Signal grid",
+          "Mix \u2014 show options"
+        ]
+      },
+      {
+        "field": "Audience",
+        "ui_prompt": "Who has to feel this instantly?",
+        "suggested_options": [
+          "Vibe / DevSpace buyers",
+          "Mesh VPN operators",
+          "Internal shippin team",
+          "Mixed"
+        ]
+      },
+      {
+        "field": "Response",
+        "ui_prompt": "What should land back?",
+        "suggested_options": [
+          "Boards + design-tokens.json",
+          "SVG set only",
+          "Figma-ready frames",
+          "Written rationale + tokens"
+        ]
+      }
+    ]
+  },
+  "gamification_telemetry": {
+    "detected_terms": [],
+    "trigger_tooltip": null
+  }
+}

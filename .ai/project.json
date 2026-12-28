@@ -1,0 +1,25 @@
+{
+  "name": "agenticff-plugin",
+  "displayName": "agenticFF Plugin",
+  "version": "0.1.0",
+  "description": "Grok Bot plugin for bot↔project assignment with interactive MCP App UI over local Streamable HTTP.",
+  "repository": "https://github.com/EonsofStupid/agenticFF-plugin",
+  "taxonomy": {
+    "docs": "architecture and stack notes",
+    "instructions": "local development and Local Connector setup",
+    "boundaries": "hard invariants for contributors and agents",
+    "notes": "architecture decision records"
+  },
+  "mcp": {
+    "defaultUrl": "http://127.0.0.1:4311/mcp",
+    "uiResources": [
+      "ui://agenticff/bot-assignment.html",
+      "ui://agenticff/examples-lab.html"
+    ]
+  },
+  "ui": {
+    "kit": "ui/src/lib/kit",
+    "a2ui": "ui/src/lib/a2ui",
+    "examples": "ui/src/lib/examples"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "agenticff-plugin",
+  "version": "0.1.0",
+  "description": "Assign Grok Bots to local projects with .ai/ folders and inspect Agnostic Agent Alpha taxonomy health via an interactive MCP App.",
+  "author": {
+    "name": "EonsofStupid"
+  },
+  "homepage": "https://github.com/EonsofStupid/agenticFF-plugin",
+  "repository": "https://github.com/EonsofStupid/agenticFF-plugin",
+  "license": "MIT",
+  "keywords": [
+    "grok-bot",
+    "mcp",
+    "mcp-apps",
+    "agenticff",
+    "project-assignment",
+    ".ai"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "AGENTICFF_MCP_URL": {
+        "type": "string",
+        "description": "Streamable HTTP MCP server URL for the local agenticFF connector (default http://127.0.0.1:4311/mcp).",
+        "default": "http://127.0.0.1:4311/mcp"
+      }
+    }
+  }
+}
