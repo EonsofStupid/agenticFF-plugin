@@ -1,0 +1,49 @@
+:root {
+  --aff-bg: #f3f6f4;
+  --aff-panel: #ffffff;
+  --aff-ink: #14212b;
+  --aff-muted: #5c6670;
+  --aff-accent: #0b6e4f;
+  --aff-ok: #1f7a4d;
+  --aff-warn: #9a6700;
+  --aff-border: color-mix(in srgb, #14212b 12%, transparent);
+  color-scheme: light dark;
+  font-family:
+    "IBM Plex Sans",
+    "Segoe UI",
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --aff-bg: #0f1614;
+    --aff-panel: #17201d;
+    --aff-ink: #e7efea;
+    --aff-muted: #9aa7a0;
+    --aff-accent: #3dcf9a;
+    --aff-ok: #5ddea3;
+    --aff-warn: #e0b34d;
+    --aff-border: color-mix(in srgb, #e7efea 14%, transparent);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--aff-ink);
+}
+
+body {
+  min-height: 100%;
+}
+
+button,
+select {
+  font: inherit;
+}
