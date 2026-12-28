@@ -1,6 +1,6 @@
 # agenticFF-plugin
 
-Native Grok Bot plugin that assigns bots to local projects with `.ai/` folders and renders an interactive MCP App card over Streamable HTTP.
+Native Grok Bot plugin that assigns bots to local projects with `.ai/` folders and renders interactive MCP Apps over Streamable HTTP — including an Examples Lab for kit + A2UI patterns.
 
 ## Canonical sources
 
@@ -8,21 +8,22 @@ This file is the single instruction entrypoint. Details live under `.ai/` — fo
 
 ### Docs
 
-- [.ai/docs/architecture.md](.ai/docs/architecture.md) — packaging, server, UI, and MCP App flow
+- [.ai/docs/architecture.md](.ai/docs/architecture.md) — packaging, server, UI layers, MCP App flow
 - [.ai/docs/stack.md](.ai/docs/stack.md) — runtime and build stack
 
 ### Instructions
 
-- [.ai/instructions/local-dev.md](.ai/instructions/local-dev.md) — install, build, test, run on `dabo`
-- [.ai/instructions/local-connector.md](.ai/instructions/local-connector.md) — add the Streamable HTTP server as a Grok Bot Local Connector
+- [.ai/instructions/local-dev.md](.ai/instructions/local-dev.md) — install, build, test, `npm run dev` Examples Lab
+- [.ai/instructions/local-connector.md](.ai/instructions/local-connector.md) — Streamable HTTP Local Connector on `dabo`
 
 ### Boundaries
 
-- [.ai/boundaries/invariants.md](.ai/boundaries/invariants.md) — hypermodular layout, single-file `ui://` output, no duplicated agent essays
+- [.ai/boundaries/invariants.md](.ai/boundaries/invariants.md) — hypermodular layout, single-file `ui://` output, kit/a2ui/examples taxonomy
 
 ### Notes
 
-- [.ai/notes/adr-0001-initial-scaffold.md](.ai/notes/adr-0001-initial-scaffold.md) — initial architectural decisions
+- [.ai/notes/adr-0001-initial-scaffold.md](.ai/notes/adr-0001-initial-scaffold.md) — initial packaging decisions
+- [.ai/notes/adr-0002-ui-kit-a2ui.md](.ai/notes/adr-0002-ui-kit-a2ui.md) — two-layer kit + A2UI + Examples Lab
 
 ### Project metadata
 
@@ -30,8 +31,20 @@ This file is the single instruction entrypoint. Details live under `.ai/` — fo
 
 ## Quick mental model
 
-1. Plugin manifest: `.cursor-plugin/plugin.json` + root `mcp.json` + `skills/`.
-2. Server (`server/`): Streamable HTTP MCP at `http://127.0.0.1:4311/mcp`.
-3. UI (`ui/`): Svelte 5 + SvelteKit `$lib` modules bundled to one `ui://agenticff/bot-assignment.html`.
-4. Assignments persist in `AGENTICFF_REGISTRY_PATH` (default `~/.agenticff/bot-assignments.json`).
+1. Plugin: `.cursor-plugin/plugin.json` + `mcp.json` + `skills/`.
+2. Server (`server/`): Streamable HTTP at `http://127.0.0.1:4311/mcp`.
+3. UI layers (`ui/src/lib/`):
+   - [`kit/`](ui/src/lib/kit/) — owned Svelte 5 primitives
+   - [`a2ui/`](ui/src/lib/a2ui/) — A2UI 1.0 surface store + `clyffy.interceptor.a2ui.v1` adapter
+   - [`examples/`](ui/src/lib/examples/) — 10 interactive Examples Lab demos
+4. MCP Apps: `ui://agenticff/bot-assignment.html` and `ui://agenticff/examples-lab.html`.
 5. Unassigned bots are **Generalist**.
+
+## Local Examples Lab
+
+```bash
+npm install
+npm run dev
+```
+
+Opens the interactive lab at Vite (`/examples-lab.html`) with zero extra config.

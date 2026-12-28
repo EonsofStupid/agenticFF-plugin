@@ -13,6 +13,7 @@ Use the **agenticff** Local Connector tools to work with bot ↔ project assignm
 - The user wants to assign a bot to a discovered project folder that has a `.ai/` directory.
 - The user wants to clear an assignment so the bot becomes a **Generalist**.
 - The user asks about `.ai/` health (`docs/`, `instructions/`, `boundaries/`, `notes/`, `project.json`) or root `AGENTS.md`.
+- The user wants the interactive **Examples Lab** (kit primitives, CoSTAR interceptor, A2UI streamer) — call `show_examples_lab`.
 
 ## How to work
 

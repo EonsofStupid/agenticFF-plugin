@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shippin.ai/schemas/a2ui/clyffy.interceptor.v1.json",
+  "title": "Clyffy Frontend Interceptor A2UI payload (shippin portal)",
+  "description": "Promoted from interceptor agent profile CLYFFY_CORE_V1. Track A portal-native contract; adapter to open a2ui.org TBD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "surface",
+    "intercept_state",
+    "costar_hydration"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "clyffy.interceptor.a2ui.v1"
+    },
+    "intercept_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loading_sequence",
+        "transition_message"
+      ],
+      "properties": {
+        "loading_sequence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "transition_message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "costar_hydration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "missing_fields"
+      ],
+      "properties": {
+        "inferred_context": {
+          "type": "string"
+        },
+        "inferred": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "string"
+            },
+            "objective": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "string"
+            },
+            "audience": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            }
+          }
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "ui_prompt"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "Context",
+                  "Objective",
+                  "Style",
+                  "Tone",
+                  "Audience",
+                  "Response"
+                ]
+              },
+              "ui_prompt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "suggested_options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "gamification_telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "detected_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "trigger_tooltip": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "surface": {
+      "type": "string",
+      "enum": [
+        "intercept",
+        "confirm"
+      ]
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

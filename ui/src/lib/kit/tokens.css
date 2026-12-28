@@ -1,0 +1,44 @@
+:root {
+  --kit-bg: #f2f5f3;
+  --kit-panel: #ffffff;
+  --kit-ink: #132029;
+  --kit-muted: #5b6670;
+  --kit-accent: #0b6e4f;
+  --kit-accent-ink: #ffffff;
+  --kit-ok: #1f7a4d;
+  --kit-warn: #9a6700;
+  --kit-danger: #b42318;
+  --kit-border: color-mix(in srgb, #132029 12%, transparent);
+  --kit-radius: 0.7rem;
+  --kit-gap: 0.65rem;
+  --kit-font: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --kit-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light dark;
+  font-family: var(--kit-font);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kit-bg: #0f1614;
+    --kit-panel: #17201d;
+    --kit-ink: #e7efea;
+    --kit-muted: #9aa7a0;
+    --kit-accent: #3dcf9a;
+    --kit-accent-ink: #062418;
+    --kit-ok: #5ddea3;
+    --kit-warn: #e0b34d;
+    --kit-danger: #ff8d85;
+    --kit-border: color-mix(in srgb, #e7efea 14%, transparent);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

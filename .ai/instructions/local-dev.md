@@ -8,6 +8,14 @@ npm test
 npm start
 ```
 
+## Examples Lab (dabo)
+
+```bash
+npm run dev
+```
+
+Vite opens `/examples-lab.html` with the interactive 10-example lab. No extra env vars required for the lab itself.
+
 ## Useful env vars
 
 | Variable | Purpose | Default |
@@ -17,7 +25,13 @@ npm start
 | `AGENTICFF_MCP_PATH` | MCP path | `/mcp` |
 | `AGENTICFF_PROJECT_ROOTS` | `;` / `,` separated project roots | `~/.localdev`, `D:/.localdev`, `cwd` |
 | `AGENTICFF_REGISTRY_PATH` | Bot assignment JSON | `~/.agenticff/bot-assignments.json` |
-| `AGENTICFF_UI_BUNDLE` | Path to compiled HTML | `dist/ui/bot-assignment.html` |
-| `AGENTICFF_MCP_URL` | URL written into plugin `mcp.json` expansion | `http://127.0.0.1:4311/mcp` |
+| `AGENTICFF_UI_BUNDLE` | Bot assignment HTML | `dist/ui/bot-assignment.html` |
+| `AGENTICFF_EXAMPLES_LAB_BUNDLE` | Examples Lab HTML | `dist/ui/examples-lab.html` |
+| `AGENTICFF_MCP_URL` | Plugin connector URL variable | `http://127.0.0.1:4311/mcp` |
 
-On the `dabo` workstation, point roots at your local project tree (for example `D:\.localdev`) and keep the server listening on `127.0.0.1:4311`.
+UI production builds emit both single-file bundles via:
+
+```bash
+INPUT=bot-assignment.html vite build
+INPUT=examples-lab.html vite build
+```

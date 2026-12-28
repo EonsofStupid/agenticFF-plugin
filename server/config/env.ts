@@ -10,6 +10,7 @@ export interface ServerConfig {
   projectRoots: string[];
   registryPath: string;
   uiBundlePath: string;
+  examplesLabBundlePath: string;
 }
 
 function splitRoots(raw: string | undefined): string[] {
@@ -30,7 +31,6 @@ function normalizeRoot(root: string): string {
 
 function defaultProjectRoots(): string[] {
   const homeLocal = path.join(os.homedir(), ".localdev");
-  // Support the common Windows local-dev layout when running under Wine/WSL-style paths.
   const windowsLocal = "D:/.localdev";
   return [homeLocal, windowsLocal, process.cwd()];
 }
@@ -45,8 +45,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     path.join(os.homedir(), ".agenticff", "bot-assignments.json");
 
   const moduleDir = path.dirname(fileURLToPath(import.meta.url));
-  const uiBundlePath =
-    env.AGENTICFF_UI_BUNDLE ?? defaultUiBundlePath(moduleDir);
+  const uiDirCandidates = [
+    path.resolve(moduleDir, "../../ui"),
+    path.resolve(moduleDir, "../../dist/ui"),
+  ];
+  const uiDir =
+    uiDirCandidates.find((dir) => fs.existsSync(dir)) ?? uiDirCandidates[1]!;
 
   return {
     host,
@@ -54,23 +58,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     mcpPath: mcpPath.startsWith("/") ? mcpPath : `/${mcpPath}`,
     projectRoots: splitRoots(env.AGENTICFF_PROJECT_ROOTS),
     registryPath: normalizeRoot(registryPath),
-    uiBundlePath,
+    uiBundlePath:
+      env.AGENTICFF_UI_BUNDLE ?? path.join(uiDir, "bot-assignment.html"),
+    examplesLabBundlePath:
+      env.AGENTICFF_EXAMPLES_LAB_BUNDLE ??
+      path.join(uiDir, "examples-lab.html"),
   };
 }
 
 export function mcpUrl(config: ServerConfig): string {
   return `http://${config.host}:${config.port}${config.mcpPath}`;
-}
-
-function defaultUiBundlePath(moduleDir: string): string {
-  // Compiled: dist/server/config → dist/ui
-  // Source/tsx: server/config → dist/ui
-  const candidates = [
-    path.resolve(moduleDir, "../../ui/bot-assignment.html"),
-    path.resolve(moduleDir, "../../dist/ui/bot-assignment.html"),
-  ];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return candidates[0];
 }

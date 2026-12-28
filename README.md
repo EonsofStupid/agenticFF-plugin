@@ -31,13 +31,22 @@ export AGENTICFF_PROJECT_ROOTS="$HOME/.localdev;/path/to/more"
 
 Assignments persist in `AGENTICFF_REGISTRY_PATH` (default `~/.agenticff/bot-assignments.json`).
 
+## Examples Lab
+
+```bash
+npm run dev
+```
+
+Opens the interactive 10-example lab in the browser (`/examples-lab.html`) — kit primitives, CoSTAR interceptor, A2UI streamer, taxonomy explorer, and more.
+
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
-| `npm run build` | Build single-file UI + compile server |
+| `npm run dev` | Vite Examples Lab (local browser) |
+| `npm run build` | Build both single-file UI bundles + compile server |
 | `npm run typecheck` | `tsc --noEmit` + UI `svelte-check` |
-| `npm test` | Vitest: discovery, assignments, MCP HTTP |
+| `npm test` | Vitest: discovery, assignments, A2UI, interceptor, MCP HTTP |
 | `npm start` | Run Streamable HTTP MCP server |
 
 ## Layout
@@ -51,11 +60,15 @@ ui/                          # Svelte 5 + SvelteKit $lib → ui:// HTML
 .ai/ + AGENTS.md             # Agnostic Agent Alpha taxonomy
 ```
 
-UI bundle output: `dist/ui/bot-assignment.html` (served as `ui://agenticff/bot-assignment.html`).
+UI bundle outputs:
 
-## Model tool
+- `dist/ui/bot-assignment.html` → `ui://agenticff/bot-assignment.html`
+- `dist/ui/examples-lab.html` → `ui://agenticff/examples-lab.html`
+
+## Model tools
 
 - `show_bot_assignment` — structured assignment + interactive card
+- `show_examples_lab` — Examples Lab MCP App
 
 ## App-only tools
 

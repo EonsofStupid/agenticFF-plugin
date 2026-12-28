@@ -5,12 +5,9 @@ import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const INPUT = process.env.INPUT ?? "examples-lab.html";
+const isFirstProductionBuild = INPUT === "bot-assignment.html";
 
-/**
- * MCP App single-file build.
- * Uses Svelte 5 + the SvelteKit `$lib` layout (bridge / components / features)
- * while emitting one self-contained HTML document under ../dist/ui/.
- */
 export default defineConfig({
   plugins: [svelte(), viteSingleFile()],
   resolve: {
@@ -18,14 +15,18 @@ export default defineConfig({
       $lib: path.resolve(rootDir, "src/lib"),
     },
   },
+  server: {
+    open: "/examples-lab.html",
+    port: 5173,
+  },
   build: {
     outDir: path.resolve(rootDir, "../dist/ui"),
-    emptyOutDir: true,
+    emptyOutDir: isFirstProductionBuild,
     cssMinify: true,
     minify: true,
     assetsInlineLimit: 100_000_000,
     rollupOptions: {
-      input: path.resolve(rootDir, "bot-assignment.html"),
+      input: path.resolve(rootDir, INPUT),
       output: {
         entryFileNames: "assets/[name].js",
         chunkFileNames: "assets/[name].js",

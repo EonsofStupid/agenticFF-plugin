@@ -20,11 +20,11 @@ function makeTempRoot(prefix: string): string {
   return dir;
 }
 
-function writeMinimalUiBundle(filePath: string): void {
+function writeMinimalUiBundle(filePath: string, marker: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(
     filePath,
-    "<!doctype html><html><body><div id='app'>bot-assignment</div></body></html>\n",
+    `<!doctype html><html><body><div id='app'>${marker}</div></body></html>\n`,
     "utf8",
   );
 }
@@ -35,8 +35,11 @@ beforeEach(async () => {
   fs.mkdirSync(path.join(project, ".ai", "docs"), { recursive: true });
   fs.writeFileSync(path.join(project, "AGENTS.md"), "# demo\n");
 
-  const uiBundlePath = path.join(makeTempRoot("aff-ui-"), "bot-assignment.html");
-  writeMinimalUiBundle(uiBundlePath);
+  const uiDir = makeTempRoot("aff-ui-");
+  const uiBundlePath = path.join(uiDir, "bot-assignment.html");
+  const examplesLabBundlePath = path.join(uiDir, "examples-lab.html");
+  writeMinimalUiBundle(uiBundlePath, "bot-assignment");
+  writeMinimalUiBundle(examplesLabBundlePath, "examples-lab");
 
   const config: ServerConfig = {
     host: "127.0.0.1",
@@ -45,6 +48,7 @@ beforeEach(async () => {
     projectRoots: [root],
     registryPath: path.join(makeTempRoot("aff-mcp-reg-"), "registry.json"),
     uiBundlePath,
+    examplesLabBundlePath,
   };
 
   running = await startStreamableHttpServer(config, () => createServer(config));
@@ -81,6 +85,7 @@ describe("Streamable HTTP MCP endpoints", () => {
       "list_ai_projects",
       "reset_bot_generalist",
       "show_bot_assignment",
+      "show_examples_lab",
     ]);
 
     const show = tools.find((tool) => tool.name === "show_bot_assignment")!;
@@ -112,5 +117,37 @@ describe("Streamable HTTP MCP endpoints", () => {
     expect(contents[0].mimeType).toBe(RESOURCE_MIME_TYPE);
     expect(contents[0].mimeType).toBe("text/html;profile=mcp-app");
     expect(contents[0].text).toContain("bot-assignment");
+  });
+
+  it("calls show_examples_lab and reads ui://agenticff/examples-lab.html", async () => {
+    const url = running!.url;
+    await initializeSession(url);
+
+    const called = await mcpRequest(url, "tools/call", {
+      name: "show_examples_lab",
+      arguments: { exampleId: "costar-hydration" },
+    });
+    expect(called.error).toBeUndefined();
+    const callResult = called.result as {
+      structuredContent?: { lab?: string; exampleId?: string; resourceUri?: string };
+    };
+    expect(callResult.structuredContent?.lab).toBe("examples");
+    expect(callResult.structuredContent?.exampleId).toBe("costar-hydration");
+    expect(callResult.structuredContent?.resourceUri).toBe(
+      "ui://agenticff/examples-lab.html",
+    );
+
+    const resource = await mcpRequest(url, "resources/read", {
+      uri: "ui://agenticff/examples-lab.html",
+    });
+    expect(resource.error).toBeUndefined();
+    const contents = (
+      resource.result as {
+        contents: Array<{ uri: string; mimeType: string; text: string }>;
+      }
+    ).contents;
+    expect(contents[0].uri).toBe("ui://agenticff/examples-lab.html");
+    expect(contents[0].mimeType).toBe("text/html;profile=mcp-app");
+    expect(contents[0].text).toContain("examples-lab");
   });
 });
